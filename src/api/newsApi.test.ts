@@ -63,7 +63,7 @@ describe('fetchArticles', () => {
       });
 
       const calledUrl = mockFetch.mock.calls[0][0] as string;
-      expect(calledUrl).toContain('domains=bbc.com%2Cign.com');
+      expect(calledUrl).toContain('domains=bbc.com,ign.com');
       expect(calledUrl).toContain('sortBy=popularity');
       expect(calledUrl).toContain('page=2');
       expect(calledUrl).toContain('pageSize=25');
