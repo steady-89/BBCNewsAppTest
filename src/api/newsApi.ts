@@ -33,7 +33,6 @@ export async function fetchArticles({
   }
 
   const params = new URLSearchParams({
-    domains: domains.join(','),
     language: 'en',
     sortBy,
     page: String(page),
@@ -41,7 +40,9 @@ export async function fetchArticles({
     apiKey: NEWS_API_KEY,
   });
 
-  const url = `${BASE_URL}/everything?${params.toString()}`;
+  const url = `${BASE_URL}/everything?domains=${domains.join(
+    ',',
+  )}&${params.toString()}`;
 
   try {
     const response = await fetch(url);
