@@ -5,9 +5,9 @@ const BASE_URL = 'https://newsapi.org/v2';
 const PAGE_SIZE = 25;
 
 // Replace with your NewsAPI key or set via environment variable
-const API_KEY = Config.NEWS_API_KEY as string;
+const NEWS_API_KEY = Config.NEWS_API_KEY as string;
 
-if (!API_KEY) {
+if (!NEWS_API_KEY) {
   throw new Error('NEWS_API_KEY is not set. Check your .env file.');
 }
 
