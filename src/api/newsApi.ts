@@ -38,7 +38,7 @@ export async function fetchArticles({
     sortBy,
     page: String(page),
     pageSize: String(pageSize),
-    apiKey: API_KEY,
+    apiKey: NEWS_API_KEY,
   });
 
   const url = `${BASE_URL}/everything?${params.toString()}`;
