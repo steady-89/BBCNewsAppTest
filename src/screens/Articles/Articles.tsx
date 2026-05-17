@@ -4,6 +4,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/RootNavigator';
 import { useArticles } from '../../hooks/useArticles';
 import { ArticleCard } from '../../components/ArticleCard/ArticleCard';
+import { FlashList } from '@shopify/flash-list';
 
 type ArticlesScreenProps = NativeStackScreenProps<
   RootStackParamList,
@@ -24,9 +25,15 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
     <SafeAreaView style={{ flex: 1, padding: 16 }}>
       <ScrollView>
         <Text>Articles Screen</Text>
-        {articles?.map(article => (
-          <ArticleCard key={article.url} article={article} />
-        ))}
+
+        <FlashList
+          data={articles}
+          keyExtractor={(item, index) => `${item.url}-${index}`}
+          renderItem={({ item: article }) => (
+            <ArticleCard key={article.url} article={article} />
+          )}
+          style={{ flex: 1 }}
+        />
       </ScrollView>
     </SafeAreaView>
   );
