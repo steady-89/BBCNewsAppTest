@@ -1,25 +1,14 @@
 import React, { useState } from 'react';
 import { View, Text, Image, Pressable } from 'react-native';
-import useThemeStyles from '../../hooks/useThemeStyles';
 import { Article } from '../../types';
+import { formatDate } from '../../utils/formatDate';
+import { cleanContent } from '../../utils/cleanContent';
+import useThemeStyles from '../../hooks/useThemeStyles';
 import createStyles from './ArticleCard.styles';
 
 interface ArticleCardProps {
   article: Article;
   onPress?: (article: Article) => void;
-}
-
-function formatDate(isoString: string): string {
-  return new Date(isoString).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
-
-function cleanContent(content: string | null): string | null {
-  if (!content) return null;
-  return content.replace(/\s*\[?\+?\d+\s*chars?\]?$/i, '').trim() || null;
 }
 
 export function ArticleCard({ article, onPress }: ArticleCardProps) {
@@ -28,16 +17,15 @@ export function ArticleCard({ article, onPress }: ArticleCardProps) {
 
   const showImage = !!article.urlToImage && !imageError;
   const cleanedContent = cleanContent(article.content);
+  const formattedDate = formatDate(article.publishedAt);
 
   return (
     <Pressable
       onPress={() => onPress?.(article)}
       accessibilityRole="button"
       accessible
-      accessibilityLabel={`${article.title}. From ${
-        article.source.name
-      }, ${formatDate(article.publishedAt)}`}
-      accessibilityHint="Double tap to read full article"
+      accessibilityLabel={`${article.title}. From ${article.source.name}, ${formattedDate}`}
+      accessibilityHint="Double tap to read the full article"
       style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
     >
       {showImage && (
@@ -54,7 +42,7 @@ export function ArticleCard({ article, onPress }: ArticleCardProps) {
           <View style={styles.chip}>
             <Text style={styles.chipText}>{article.source.name}</Text>
           </View>
-          <Text style={styles.date}>{formatDate(article.publishedAt)}</Text>
+          <Text style={styles.date}>{formattedDate}</Text>
         </View>
         <Text style={styles.title} numberOfLines={3}>
           {article.title}
