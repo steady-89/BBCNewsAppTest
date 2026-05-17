@@ -1,16 +1,12 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import DomainSelectScreen from './DomainSelect';
-import { ThemeProvider } from '../../providers/ThemeProvider';
 import { DOMAINS } from '../../constants/domains';
-import theme from '../../theme/Theme';
 import { mockNavigate } from '../../test/jest.setup';
+import TestWrapper from '../../test/TestWrapper';
 
-const wrapper = ({ children }: { children: React.ReactNode }) => (
-  <ThemeProvider theme={theme}>{children}</ThemeProvider>
-);
-
-const renderScreen = () => render(<DomainSelectScreen />, { wrapper });
+const renderScreen = () =>
+  render(<DomainSelectScreen />, { wrapper: TestWrapper });
 
 describe('DomainSelectScreen', () => {
   beforeEach(() => {

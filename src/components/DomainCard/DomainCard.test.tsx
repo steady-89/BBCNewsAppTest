@@ -1,13 +1,8 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import DomainCard from './DomainCard';
-import { ThemeProvider } from '../../providers/ThemeProvider';
-import theme from '../../theme/Theme';
 import { Domain } from '../../types';
-
-const wrapper = ({ children }: { children: React.ReactNode }) => (
-  <ThemeProvider theme={theme}>{children}</ThemeProvider>
-);
+import TestWrapper from '../../test/TestWrapper';
 
 const mockDomain: Domain = {
   label: 'BBC',
@@ -24,7 +19,7 @@ const renderCard = (isSelected = false) =>
       isSelected={isSelected}
       onPress={mockOnPress}
     />,
-    { wrapper },
+    { wrapper: TestWrapper },
   );
 
 describe('Component: DomainCard', () => {
