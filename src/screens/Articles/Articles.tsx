@@ -1,8 +1,9 @@
-import { Text } from 'react-native';
+import { ScrollView, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/RootNavigator';
 import { useArticles } from '../../hooks/useArticles';
+import { ArticleCard } from '../../components/ArticleCard/ArticleCard';
 
 type ArticlesScreenProps = NativeStackScreenProps<
   RootStackParamList,
@@ -21,10 +22,12 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
 
   return (
     <SafeAreaView style={{ flex: 1, padding: 16 }}>
-      <Text>Articles Screen</Text>
-      {articles?.map(article => (
-        <Text key={article.url}>{article.title}</Text>
-      ))}
+      <ScrollView>
+        <Text>Articles Screen</Text>
+        {articles?.map(article => (
+          <ArticleCard key={article.url} article={article} />
+        ))}
+      </ScrollView>
     </SafeAreaView>
   );
 };
