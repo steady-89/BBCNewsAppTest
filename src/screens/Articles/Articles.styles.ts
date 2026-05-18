@@ -49,6 +49,9 @@ const createStyles = (theme: Theme) =>
     sortChipTextActive: {
       color: '#FFFFFF',
     },
+    flashlist: {
+      flex: 1,
+    },
   });
 
 export default createStyles;

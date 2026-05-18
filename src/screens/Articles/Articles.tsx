@@ -120,7 +120,7 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
         renderItem={({ item: article }) => (
           <ArticleCard key={article.url} article={article} />
         )}
-        style={{ flex: 1 }}
+        style={styles.flashlist}
         onEndReachedThreshold={0.3}
         onEndReached={handleEndReached}
         showsVerticalScrollIndicator={false}
