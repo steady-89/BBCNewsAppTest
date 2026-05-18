@@ -8,6 +8,7 @@ import { ArticleCard } from '../../components/ArticleCard/ArticleCard';
 import { FlashList } from '@shopify/flash-list';
 import useThemeStyles from '../../hooks/useThemeStyles';
 import createStyles from './Articles.styles';
+import { ActivityIndicator } from 'react-native';
 
 type ArticlesScreenProps = NativeStackScreenProps<
   RootStackParamList,
@@ -18,10 +19,11 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
   const styles = useThemeStyles(createStyles);
   const { selectedDomains } = route.params;
   const domainUrls = selectedDomains.map(d => d.url);
-  const { articles, isLoadingMore, hasMore, fetchMore } = useArticles({
-    domains: domainUrls,
-    sortBy: 'publishedAt',
-  });
+  const { articles, isLoading, isError, isLoadingMore, hasMore, fetchMore } =
+    useArticles({
+      domains: domainUrls,
+      sortBy: 'publishedAt',
+    });
 
   const handleEndReached = useCallback(() => {
     if (!isLoadingMore && hasMore) {
@@ -29,8 +31,27 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
     }
   }, [isLoadingMore, hasMore, fetchMore]);
 
+  if (isLoading) {
+    return (
+      <SafeAreaView style={styles.screenContainer}>
+        <ActivityIndicator size="large" />
+      </SafeAreaView>
+    );
+  }
+
+  if (isError) {
+    return (
+      <SafeAreaView style={styles.screenContainer}>
+        <Text style={styles.title}>Failed to load articles.</Text>
+        <Text style={styles.subtitle}>
+          Please check your network connection and try again.
+        </Text>
+      </SafeAreaView>
+    );
+  }
+
   return (
-    <SafeAreaView style={{ flex: 1, padding: 16 }}>
+    <SafeAreaView style={styles.screenContainer}>
       <View style={styles.header}>
         <Text style={styles.title}>Articles</Text>
         <Text style={styles.subtitle}>Scroll down to load more.</Text>

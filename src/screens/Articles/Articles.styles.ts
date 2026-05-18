@@ -16,6 +16,10 @@ const createStyles = (theme: Theme) =>
       ...theme.typography.bodyMedium,
       color: theme.colors.textSecondary,
     },
+    screenContainer: {
+      flex: 1,
+      padding: theme.spacing.md,
+    },
   });
 
 export default createStyles;
