@@ -11,7 +11,7 @@ interface ArticleCardProps {
   onPress?: (article: Article) => void;
 }
 
-export function ArticleCard({ article, onPress }: ArticleCardProps) {
+const ArticleCard = ({ article, onPress }: ArticleCardProps) => {
   const styles = useThemeStyles(createStyles);
   const [imageError, setImageError] = useState(false);
 
@@ -60,4 +60,6 @@ export function ArticleCard({ article, onPress }: ArticleCardProps) {
       </View>
     </Pressable>
   );
-}
+};
+
+export default ArticleCard;

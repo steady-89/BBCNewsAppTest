@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react-native';
-import { ArticleCard } from './ArticleCard';
+import ArticleCard from './ArticleCard';
 import { Article } from '../../types';
 import TestWrapper from '../../test/TestWrapper';
 

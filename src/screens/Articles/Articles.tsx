@@ -1,10 +1,11 @@
 import { useCallback } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/RootNavigator';
 import { useArticles } from '../../hooks/useArticles';
-import { ArticleCard } from '../../components/ArticleCard/ArticleCard';
+import ArticleCard from '../../components/ArticleCard/ArticleCard';
+import EmptyState from '../../components/EmptyState/EmptyState';
 import { FlashList } from '@shopify/flash-list';
 import useThemeStyles from '../../hooks/useThemeStyles';
 import createStyles from './Articles.styles';
@@ -50,50 +51,30 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
 
   if (isError) {
     return (
-      <SafeAreaView style={styles.screenContainer}>
-        <Text style={styles.title}>Failed to load articles.</Text>
-        <Text style={styles.subtitle}>
-          {error instanceof NewsApiError
+      <EmptyState
+        title="Failed to load articles."
+        subtitle={
+          error instanceof NewsApiError
             ? error.message
-            : 'Please check your network connection and try again.'}
-        </Text>
-        <View style={styles.errorContainer}>
-          <Text style={styles.errorEmoji} accessibilityElementsHidden>
-            ⚠️
-          </Text>
-          <Pressable
-            onPress={() => refetch()}
-            style={({ pressed }) => [
-              styles.button,
-              pressed && styles.buttonPressed,
-            ]}
-          >
-            <Text style={styles.buttonText}>Try Again</Text>
-          </Pressable>
-        </View>
-      </SafeAreaView>
+            : 'Please check your network connection and try again.'
+        }
+        emoji="⚠️"
+        onPress={() => refetch()}
+        buttonText="Try Again"
+      />
     );
   }
 
   if (articles.length === 0) {
-    <SafeAreaView style={styles.screenContainer}>
-      <Text style={styles.title}>No articles found</Text>
-      <Text style={styles.subtitle}>We appear to have run out.</Text>
-      <View style={styles.errorContainer}>
-        <Text style={styles.errorEmoji} accessibilityElementsHidden>
-          📭
-        </Text>
-        <Pressable
-          onPress={() => refetch()}
-          style={({ pressed }) => [
-            styles.button,
-            pressed && styles.buttonPressed,
-          ]}
-        >
-          <Text style={styles.buttonText}>Try again later</Text>
-        </Pressable>
-      </View>
-    </SafeAreaView>;
+    return (
+      <EmptyState
+        title="No articles found"
+        subtitle="We appear to have run out."
+        emoji="📭"
+        onPress={() => refetch()}
+        buttonText="Try again later"
+      />
+    );
   }
 
   return (

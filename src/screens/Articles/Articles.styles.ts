@@ -20,27 +20,6 @@ const createStyles = (theme: Theme) =>
       flex: 1,
       padding: theme.spacing.md,
     },
-    button: {
-      backgroundColor: theme.colors.primary,
-      borderRadius: theme.radius.xl,
-      paddingVertical: theme.spacing.md,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    buttonPressed: {
-      backgroundColor: theme.colors.primaryPressed,
-    },
-    buttonText: {
-      ...theme.typography.headingSmall,
-      color: '#FFFFFF',
-    },
-    errorContainer: {
-      marginTop: 72,
-    },
-    errorEmoji: {
-      fontSize: 120,
-      alignSelf: 'center',
-    },
   });
 
 export default createStyles;
