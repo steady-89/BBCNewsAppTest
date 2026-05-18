@@ -32,7 +32,7 @@ const DomainSelectScreen = () => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, padding: 16 }}>
+    <SafeAreaView style={styles.screenContainer}>
       <ScrollView>
         <View style={styles.header}>
           <Text style={styles.title}>News Reader</Text>

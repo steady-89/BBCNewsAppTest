@@ -3,6 +3,10 @@ import { Theme } from '../../theme/Theme';
 
 const createStyles = (theme: Theme) =>
   StyleSheet.create({
+    screenContainer: {
+      flex: 1,
+      padding: theme.spacing.md,
+    },
     header: {
       paddingHorizontal: theme.spacing.lg,
       paddingVertical: theme.spacing.md,
@@ -17,12 +21,8 @@ const createStyles = (theme: Theme) =>
       color: theme.colors.textSecondary,
     },
     footer: {
-      position: 'absolute',
-      bottom: 0,
-      left: 0,
-      right: 0,
       paddingHorizontal: theme.spacing.lg,
-      paddingBottom: theme.spacing.xl,
+      paddingBottom: theme.spacing.md,
       paddingTop: theme.spacing.sm,
       backgroundColor: theme.colors.background,
       borderTopWidth: StyleSheet.hairlineWidth,
