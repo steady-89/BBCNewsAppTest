@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/RootNavigator';
@@ -9,7 +9,6 @@ import EmptyState from '../../components/EmptyState/EmptyState';
 import { FlashList } from '@shopify/flash-list';
 import useThemeStyles from '../../hooks/useThemeStyles';
 import createStyles from './Articles.styles';
-import { ActivityIndicator } from 'react-native';
 import { NewsApiError } from '../../api/newsApi';
 import { SortBy } from '../../types';
 
