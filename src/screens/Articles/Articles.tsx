@@ -132,6 +132,7 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
         onEndReachedThreshold={0.3}
         onEndReached={handleEndReached}
         showsVerticalScrollIndicator={false}
+        ListFooterComponent={isLoadingMore ? <ActivityIndicator /> : undefined}
       />
     </SafeAreaView>
   );
