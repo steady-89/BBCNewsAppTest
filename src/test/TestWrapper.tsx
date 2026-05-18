@@ -11,6 +11,7 @@ const testQueryClient = new QueryClient({
     queries: {
       retry: false,
       staleTime: 0,
+      gcTime: 0,
     },
   },
 });
