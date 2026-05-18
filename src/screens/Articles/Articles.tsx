@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/RootNavigator';
@@ -19,11 +19,18 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
   const styles = useThemeStyles(createStyles);
   const { selectedDomains } = route.params;
   const domainUrls = selectedDomains.map(d => d.url);
-  const { articles, isLoading, isError, isLoadingMore, hasMore, fetchMore } =
-    useArticles({
-      domains: domainUrls,
-      sortBy: 'publishedAt',
-    });
+  const {
+    articles,
+    isLoading,
+    isError,
+    refetch,
+    isLoadingMore,
+    hasMore,
+    fetchMore,
+  } = useArticles({
+    domains: domainUrls,
+    sortBy: 'publishedAt',
+  });
 
   const handleEndReached = useCallback(() => {
     if (!isLoadingMore && hasMore) {
@@ -46,6 +53,20 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
         <Text style={styles.subtitle}>
           Please check your network connection and try again.
         </Text>
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorEmoji} accessibilityElementsHidden>
+            ⚠️
+          </Text>
+          <Pressable
+            onPress={() => refetch()}
+            style={({ pressed }) => [
+              styles.button,
+              pressed && styles.buttonPressed,
+            ]}
+          >
+            <Text style={styles.buttonText}>Try Again</Text>
+          </Pressable>
+        </View>
       </SafeAreaView>
     );
   }

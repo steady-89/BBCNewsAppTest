@@ -35,15 +35,15 @@ const createStyles = (theme: Theme) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-    buttonDisabled: {
-      backgroundColor: theme.colors.primaryDisabled,
-    },
     buttonPressed: {
       backgroundColor: theme.colors.primaryPressed,
     },
     buttonText: {
       ...theme.typography.headingSmall,
       color: '#FFFFFF',
+    },
+    buttonDisabled: {
+      backgroundColor: theme.colors.primaryDisabled,
     },
   });
 
