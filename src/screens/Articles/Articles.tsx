@@ -1,7 +1,10 @@
 import { useCallback, useState } from 'react';
 import { Pressable, Text, View, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import {
+  NativeStackNavigationProp,
+  NativeStackScreenProps,
+} from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/RootNavigator';
 import { useArticles } from '../../hooks/useArticles';
 import ArticleCard from '../../components/ArticleCard/ArticleCard';
@@ -11,6 +14,7 @@ import useThemeStyles from '../../hooks/useThemeStyles';
 import createStyles from './Articles.styles';
 import { NewsApiError } from '../../api/newsApi';
 import { Article, SortBy } from '../../types';
+import { useNavigation } from '@react-navigation/native';
 
 type ArticlesScreenProps = NativeStackScreenProps<
   RootStackParamList,
@@ -25,6 +29,8 @@ const SORT_OPTIONS: { value: SortBy; label: string }[] = [
 const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
   const styles = useThemeStyles(createStyles);
   const [sortBy, setSortBy] = useState<SortBy>('publishedAt');
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const { selectedDomains } = route.params;
   const domainUrls = selectedDomains.map(d => d.url);
@@ -48,15 +54,16 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
     }
   }, [isLoadingMore, hasMore, fetchMore]);
 
-  const handleArticlePress = () => {
-    // TODO: Implement article details screen and navigation
-  };
-
   const renderItem = useCallback(
     ({ item }: { item: Article }) => (
-      <ArticleCard article={item} onPress={handleArticlePress} />
+      <ArticleCard
+        article={item}
+        onPress={() => {
+          navigation.navigate('Article', { url: item.url, title: item.title });
+        }}
+      />
     ),
-    [],
+    [navigation],
   );
 
   if (isLoading) {
