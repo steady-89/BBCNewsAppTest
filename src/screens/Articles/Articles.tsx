@@ -66,6 +66,19 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
     [navigation],
   );
 
+  const renderFooter = () => {
+    if (isLoadingMore) return <ActivityIndicator />;
+    if (!hasMore && articles.length > 0) {
+      return (
+        <Text>
+          You've reached the end of available articles. Come back later for
+          more.
+        </Text>
+      );
+    }
+    return null;
+  };
+
   if (isLoading) {
     return (
       <SafeAreaView style={styles.screenContainer}>
@@ -73,7 +86,7 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
       </SafeAreaView>
     );
   }
-  if (isError) {
+  if (isError && articles.length === 0) {
     return (
       <EmptyState
         title="Failed to load articles."
@@ -139,7 +152,7 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
         onEndReachedThreshold={0.3}
         onEndReached={handleEndReached}
         showsVerticalScrollIndicator={false}
-        ListFooterComponent={isLoadingMore ? <ActivityIndicator /> : undefined}
+        ListFooterComponent={renderFooter}
       />
     </SafeAreaView>
   );

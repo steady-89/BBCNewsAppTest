@@ -49,6 +49,10 @@ export async function fetchArticles({
     const data: NewsApiResponse = await response.json();
 
     if (!response.ok || data.status === 'error') {
+      if (response.status === 429) {
+        // if we hit the rate limit, we can return an empty result set instead of throwing
+        return { status: 'ok', totalResults: 0, articles: [] };
+      }
       throw new NewsApiError(
         data.message ?? 'An unexpected error occurred.',
         data.code,
