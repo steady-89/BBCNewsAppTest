@@ -43,6 +43,40 @@ yarn android
 
 ```bash
 npm test
+```
 
 ---
-```
+
+## Key Architectural Decisions
+
+### TanStack Query for Server State
+
+`useArticles` is a thin wrapper around `useInfiniteQuery`. All loading, error, pagination, and caching concerns are delegated — there's no manual `useState` for any of these. The `queryKey` includes `[domains, sortBy]` so each combination is cached independently. A `staleTime` of 5 minutes guards against the NewsAPI's daily free tier limit.
+
+### Pure API Layer
+
+`newsApi.ts` contains no React state or hooks — just an async function that fetches and throws typed `NewsApiError` instances. This keeps the data-fetching concerns cleanly separated from the caching layer and makes the API layer trivially unit-testable.
+
+### Scroll-Driven Pagination using FlashList
+
+`onEndReached` triggers `fetchNextPage`, loading 25 articles at a time. `getNextPageParam` returns `undefined` when the last page contains fewer articles than `PAGE_SIZE`, signalling that pagination is exhausted.
+
+## Known Limitations & Next Steps
+
+**Security**
+The NewsAPI key is bundled in the app via `react-native-config`.
+
+**Rate limiting**
+The NewsAPI free tier allows 100 requests per day. The app attempts to handle exhaustion gracefully with rate limit errors fail silently with an inline footer message rather than replacing the existing article list with an error screen.
+
+**Offline support**
+Articles aren't persisted locally. A future enhancement would cache the last result set using `react-native-mmkv` so the app is usable without a connection.
+
+**Article detail**
+Tapping an article opens it in an in-app WebView. A richer detail screen with the full article content, sharing, and bookmarking would have been a nice next step, time permitting.
+
+**Dark theme and mode toggle**
+The theme system supports the trivial addition of light/dark theme override via `ThemeProvider` — I was thinking more about the accessibility implications of being able to offer the option for users who struggle with bright screens.
+
+**Accessibility**
+The current implementation covers roles, states, and labels for all interactive elements. Outstanding improvements include announcing loading state changes to screen readers and testing at various font scales.
