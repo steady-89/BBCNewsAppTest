@@ -117,9 +117,7 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
       <FlashList
         data={articles}
         keyExtractor={(item, index) => `${item.url}-${index}`}
-        renderItem={({ item: article }) => (
-          <ArticleCard key={article.url} article={article} />
-        )}
+        renderItem={({ item: article }) => <ArticleCard article={article} />}
         style={styles.flashlist}
         onEndReachedThreshold={0.3}
         onEndReached={handleEndReached}
