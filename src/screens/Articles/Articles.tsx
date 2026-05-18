@@ -9,6 +9,7 @@ import { FlashList } from '@shopify/flash-list';
 import useThemeStyles from '../../hooks/useThemeStyles';
 import createStyles from './Articles.styles';
 import { ActivityIndicator } from 'react-native';
+import { NewsApiError } from '../../api/newsApi';
 
 type ArticlesScreenProps = NativeStackScreenProps<
   RootStackParamList,
@@ -22,6 +23,7 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
   const {
     articles,
     isLoading,
+    error,
     isError,
     refetch,
     isLoadingMore,
@@ -51,7 +53,9 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
       <SafeAreaView style={styles.screenContainer}>
         <Text style={styles.title}>Failed to load articles.</Text>
         <Text style={styles.subtitle}>
-          Please check your network connection and try again.
+          {error instanceof NewsApiError
+            ? error.message
+            : 'Please check your network connection and try again.'}
         </Text>
         <View style={styles.errorContainer}>
           <Text style={styles.errorEmoji} accessibilityElementsHidden>
@@ -69,6 +73,27 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
         </View>
       </SafeAreaView>
     );
+  }
+
+  if (articles.length === 0) {
+    <SafeAreaView style={styles.screenContainer}>
+      <Text style={styles.title}>No articles found</Text>
+      <Text style={styles.subtitle}>We appear to have run out.</Text>
+      <View style={styles.errorContainer}>
+        <Text style={styles.errorEmoji} accessibilityElementsHidden>
+          📭
+        </Text>
+        <Pressable
+          onPress={() => refetch()}
+          style={({ pressed }) => [
+            styles.button,
+            pressed && styles.buttonPressed,
+          ]}
+        >
+          <Text style={styles.buttonText}>Try again later</Text>
+        </Pressable>
+      </View>
+    </SafeAreaView>;
   }
 
   return (
