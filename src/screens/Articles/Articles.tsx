@@ -1,5 +1,5 @@
-import { useCallback } from 'react';
-import { Text, View } from 'react-native';
+import { useCallback, useState } from 'react';
+import { Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/RootNavigator';
@@ -11,14 +11,22 @@ import useThemeStyles from '../../hooks/useThemeStyles';
 import createStyles from './Articles.styles';
 import { ActivityIndicator } from 'react-native';
 import { NewsApiError } from '../../api/newsApi';
+import { SortBy } from '../../types';
 
 type ArticlesScreenProps = NativeStackScreenProps<
   RootStackParamList,
   'Articles'
 >;
 
+const SORT_OPTIONS: { value: SortBy; label: string }[] = [
+  { value: 'publishedAt', label: 'Latest' },
+  { value: 'popularity', label: 'Popular' },
+];
+
 const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
   const styles = useThemeStyles(createStyles);
+  const [sortBy, setSortBy] = useState<SortBy>('publishedAt');
+
   const { selectedDomains } = route.params;
   const domainUrls = selectedDomains.map(d => d.url);
   const {
@@ -32,7 +40,7 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
     fetchMore,
   } = useArticles({
     domains: domainUrls,
-    sortBy: 'publishedAt',
+    sortBy: sortBy,
   });
 
   const handleEndReached = useCallback(() => {
@@ -48,7 +56,6 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
       </SafeAreaView>
     );
   }
-
   if (isError) {
     return (
       <EmptyState
@@ -64,7 +71,6 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
       />
     );
   }
-
   if (articles.length === 0) {
     return (
       <EmptyState
@@ -82,6 +88,31 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
       <View style={styles.header}>
         <Text style={styles.title}>Articles</Text>
         <Text style={styles.subtitle}>Scroll down to load more.</Text>
+      </View>
+      <View style={styles.sortRow}>
+        <Text style={styles.sortLabel}>Sort:</Text>
+        {SORT_OPTIONS.map(option => (
+          <Pressable
+            key={option.value}
+            onPress={() => setSortBy(option.value)}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: sortBy === option.value }}
+            accessibilityLabel={`Sort by ${option.label}`}
+            style={[
+              styles.sortChip,
+              sortBy === option.value && styles.sortChipActive,
+            ]}
+          >
+            <Text
+              style={[
+                styles.sortChipText,
+                sortBy === option.value && styles.sortChipTextActive,
+              ]}
+            >
+              {option.label}
+            </Text>
+          </Pressable>
+        ))}
       </View>
       <FlashList
         data={articles}
