@@ -21,7 +21,7 @@ const renderCard = (props?: Partial<Article>, onPress?: jest.Mock) =>
     { wrapper: TestWrapper },
   );
 
-describe('ArticleCard', () => {
+describe('Component: ArticleCard', () => {
   describe('rendering', () => {
     it('renders the article title', () => {
       renderCard();

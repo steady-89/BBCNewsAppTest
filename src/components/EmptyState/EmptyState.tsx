@@ -24,7 +24,7 @@ const EmptyState = ({
     <SafeAreaView style={styles.screenContainer}>
       <Text style={styles.title}>{title}</Text>
       {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
-      <View style={styles.emojiContainer}>
+      <View style={styles.emojiContainer} testID="emoji-container">
         <Text style={styles.emoji} accessibilityElementsHidden>
           {emoji}
         </Text>
