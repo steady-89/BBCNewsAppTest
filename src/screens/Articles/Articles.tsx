@@ -10,7 +10,7 @@ import { FlashList } from '@shopify/flash-list';
 import useThemeStyles from '../../hooks/useThemeStyles';
 import createStyles from './Articles.styles';
 import { NewsApiError } from '../../api/newsApi';
-import { SortBy } from '../../types';
+import { Article, SortBy } from '../../types';
 
 type ArticlesScreenProps = NativeStackScreenProps<
   RootStackParamList,
@@ -47,6 +47,17 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
       fetchMore();
     }
   }, [isLoadingMore, hasMore, fetchMore]);
+
+  const handleArticlePress = () => {
+    // TODO: Implement article details screen and navigation
+  };
+
+  const renderItem = useCallback(
+    ({ item }: { item: Article }) => (
+      <ArticleCard article={item} onPress={handleArticlePress} />
+    ),
+    [],
+  );
 
   if (isLoading) {
     return (
@@ -116,7 +127,7 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
       <FlashList
         data={articles}
         keyExtractor={(item, index) => `${item.url}-${index}`}
-        renderItem={({ item: article }) => <ArticleCard article={article} />}
+        renderItem={renderItem}
         style={styles.flashlist}
         onEndReachedThreshold={0.3}
         onEndReached={handleEndReached}
