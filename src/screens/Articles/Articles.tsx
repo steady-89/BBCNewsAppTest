@@ -40,7 +40,7 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
     fetchMore,
   } = useArticles({
     domains: domainUrls,
-    sortBy: sortBy,
+    sortBy,
   });
 
   const handleEndReached = useCallback(() => {
