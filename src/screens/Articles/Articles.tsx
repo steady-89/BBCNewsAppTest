@@ -62,7 +62,7 @@ const ArticlesScreen = ({ route }: ArticlesScreenProps) => {
   if (isLoading) {
     return (
       <SafeAreaView style={styles.screenContainer}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" testID="activity-indicator" />
       </SafeAreaView>
     );
   }
