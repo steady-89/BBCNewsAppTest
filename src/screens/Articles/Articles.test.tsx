@@ -5,6 +5,7 @@ import { useArticles } from '../../hooks/useArticles';
 import { DOMAINS } from '../../constants/domains';
 import { NewsApiError } from '../../api/newsApi';
 import TestWrapper from '../../test/TestWrapper';
+import { mockNavigate } from '../../test/jest.setup';
 
 jest.mock('../../hooks/useArticles');
 
@@ -185,6 +186,23 @@ describe('ArticlesScreen', () => {
       expect(mockUseArticles).toHaveBeenCalledWith(
         expect.objectContaining({ sortBy: 'publishedAt' }),
       );
+    });
+  });
+
+  describe('navigation', () => {
+    it('navigates to ArticleWebView when article is pressed', () => {
+      mockUseArticles.mockReturnValue({
+        ...baseHookResult,
+        articles: [mockArticle],
+      });
+      renderScreen();
+      fireEvent.press(
+        screen.getByRole('button', { name: /Test Article Title/i }),
+      );
+      expect(mockNavigate).toHaveBeenCalledWith('Article', {
+        url: mockArticle.url,
+        title: mockArticle.title,
+      });
     });
   });
 });

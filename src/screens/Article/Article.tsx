@@ -9,7 +9,7 @@ const ArticleScreen = ({ route }: Props) => {
   const { url, title } = route.params;
 
   return (
-    <SafeAreaView edges={['bottom']}>
+    <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
       <WebView source={{ uri: url }} accessibilityLabel={`Article: ${title}`} />
     </SafeAreaView>
   );
