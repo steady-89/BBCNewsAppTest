@@ -80,3 +80,17 @@ The theme system supports the trivial addition of light/dark theme override via 
 
 **Accessibility**
 The current implementation covers roles, states, and labels for all interactive elements. Outstanding improvements include announcing loading state changes to screen readers and testing at various font scales.
+
+---
+
+## Assumptions & Trade-offs
+
+### API & Data
+
+- **`/everything` endpoint over `/top-headlines`** — the brief strongly hints at this via the domains param. This assumption gives broader results but means articles aren't strictly top headlines for each source.
+- **No request quota indicator** — the free tier's daily limit is handled defensively with `staleTime: 5min` but there's no user-facing indicator of remaining requests.
+
+### Pagination
+
+- **25 articles per page** — Chosen as a balance between initial load time and the number of network requests during scrolling.
+- **Rate limit errors fail silently** — when pagination fails, the existing article list is preserved and an inline message is shown rather than replacing the screen with an error state.
